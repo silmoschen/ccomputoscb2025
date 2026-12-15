@@ -123,6 +123,7 @@ type
     CheckBox2: TCheckBox;
     btnExportar: TBitBtn;
     BitBtn1: TBitBtn;
+    infip3: TRadioButton;
     procedure dispSalidaClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
@@ -199,7 +200,7 @@ implementation
 uses CEstadisticasFacturacionCCB, CFacturacionCCB, Disposit, CBDT, CUtiles, CObrasSocialesCCB,
      NominaObrasSociales, CConfigForms, EleccionObrasSociales, CAuditoriaCCB, CPadronOSCCB,
      EleccionMedicos, EleccionMedicosCabecera, CProfesionalCCB, EleccionProfesionales,
-     NominaAfiliado, CNomeclaCCB, EleccionPracticas;
+     NominaAfiliado, CNomeclaCCB, EleccionPracticas, CNbu;
 
 {$R *.dfm}
 
@@ -784,6 +785,8 @@ begin
 end;
 
 procedure TfmEstadisticas.GenerarIPClick(Sender: TObject);
+var
+  d, h: string;
 begin
   if infip1.Checked then Begin
     if utiles.PeriodoIntervaloMeses(perdesde.Text, perhasta.Text) > '12' then utiles.msgError('El Intérvalo No puede superar los 12 meses ...!') else Begin
@@ -802,6 +805,20 @@ begin
       StatusBar1.Panels[0].Text := 'Generando Informe ...!'; StatusBar1.Refresh;
       estadisticaCCB.Entidad := Entidad.Text;
       estadisticaCCB.InfRecuentoPorPractica(perdesde.Text, lista, salida);
+      StatusBar1.Panels[0].Text := ''; StatusBar1.Refresh;
+    end;
+  end;
+  //SalirIP.SetFocus;
+
+  if infip3.Checked then Begin
+    if lista.Count = 0 then utiles.msgError('No hay Determinaciones Seleccionadas ...!') else Begin
+      StatusBar1.Panels[0].Text := 'Generando Informe ...!'; StatusBar1.Refresh;
+
+      d := copy(perdesde.Text, 4, 4) + copy(perdesde.Text, 1, 2) + '01';
+      h := copy(perhasta.Text, 4, 4) + copy(perhasta.Text, 1, 2) + '31';
+
+      estadisticaCCB.Entidad := Entidad.Text;
+      estadisticaCCB.InfRecuentoPorPracticaPeriodoProfCodigo(d, h, codosip.Caption, lista[0], salida);
       StatusBar1.Panels[0].Text := ''; StatusBar1.Refresh;
     end;
   end;
@@ -838,6 +855,18 @@ procedure TfmEstadisticas.btnEleccionPracticasClick(Sender: TObject);
 begin
   if lista = Nil then lista := TStringList.Create;
   lista.Clear;
+  nbu.conectar;
+  Application.CreateForm(TfmElePracticas, fmElePracticas);
+  fmElePracticas.intro := True;
+  fmElePracticas.CargarDatos;
+  fmElePracticas.ShowModal;
+  ActiveControl    := dispositivoSalidaIP;
+  lista := fmElePracticas.lista;
+  fmElePracticas.Release; fmElePracticas := nil;
+  nbu.desconectar;
+  {
+  if lista = Nil then lista := TStringList.Create;
+  lista.Clear;
   nomeclatura.conectar;
   Application.CreateForm(TfmElePracticas, fmElePracticas);
   fmElePracticas.intro := True;
@@ -847,6 +876,7 @@ begin
   lista := fmElePracticas.lista;
   fmElePracticas.Release; fmElePracticas := nil;
   nomeclatura.desconectar;
+  }
 end;
 
 end.

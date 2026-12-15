@@ -746,7 +746,7 @@ object fmEstadisticas: TfmEstadisticas
         end
         object btnEleOSIP: TBitBtn
           Left = 16
-          Top = 118
+          Top = 147
           Width = 145
           Height = 25
           Caption = '&Elecci'#243'n Obra Social'
@@ -757,7 +757,7 @@ object fmEstadisticas: TfmEstadisticas
           Left = 16
           Top = 40
           Width = 233
-          Height = 65
+          Height = 81
           Caption = ' Informes '
           TabOrder = 3
           object Infip1: TRadioButton
@@ -778,10 +778,19 @@ object fmEstadisticas: TfmEstadisticas
             TabOrder = 1
             OnKeyDown = infip2KeyDown
           end
+          object infip3: TRadioButton
+            Left = 8
+            Top = 57
+            Width = 217
+            Height = 17
+            Caption = 'Cantidades de Practicas Facturadas POC'
+            TabOrder = 2
+            OnKeyDown = infip2KeyDown
+          end
         end
         object btnEleccionPracticas: TBitBtn
           Left = 16
-          Top = 150
+          Top = 179
           Width = 145
           Height = 25
           Caption = 'Elecci'#243'n de P&r'#225'cticas'

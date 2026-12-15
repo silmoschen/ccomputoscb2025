@@ -57,7 +57,6 @@ type
     CheckBox1: TCheckBox;
     Label13: TLabel;
     perAjuste: TMaskEdit;
-    btnExportar: TLMDButton;
     PopupMenu: TPopupMenu;
     ExportaraExcel20001: TMenuItem;
     ExportarcomoArchivodeTexto1: TMenuItem;
@@ -91,7 +90,6 @@ type
     Panel9: TPanel;
     btnEleccionObsocial: TButton;
     btnEleMedicos: TButton;
-    LMDButton1: TLMDButton;
     PopupMenu1: TPopupMenu;
     MenuItem1: TMenuItem;
     MenuItem2: TMenuItem;
@@ -123,6 +121,8 @@ type
     btnEleccionPracticas: TBitBtn;
     RadioButton8: TRadioButton;
     CheckBox2: TCheckBox;
+    btnExportar: TBitBtn;
+    BitBtn1: TBitBtn;
     procedure dispSalidaClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
@@ -147,7 +147,6 @@ type
     procedure ExportarcomoArchivodeTexto1Click(Sender: TObject);
     procedure ExportaraExcel20001Click(Sender: TObject);
     procedure TabSheet3Hide(Sender: TObject);
-    procedure Panel19Resize(Sender: TObject);
     procedure btnEleccionObsocialClick(Sender: TObject);
     procedure InfDetAutorizadasKeyDown(Sender: TObject; var Key: Word;
       Shift: TShiftState);
@@ -179,6 +178,8 @@ type
     procedure infip2KeyDown(Sender: TObject; var Key: Word;
       Shift: TShiftState);
     procedure btnEleccionPracticasClick(Sender: TObject);
+    procedure Panel5CanResize(Sender: TObject; var NewWidth, NewHeight: Integer;
+      var Resize: Boolean);
   private
     { Private declarations }
     salida: Char;
@@ -284,6 +285,8 @@ begin
   end;
 
   estadisticaCCB.Entidad := Entidad.Text;
+  facturacion.interbase := 'S';
+
   l := False;
   p := periodo.Text;
   if emitir.Caption = '&Exportar Datos' then Begin
@@ -562,9 +565,10 @@ begin
   closeFile(archivo);
 end;
 
-procedure TfmEstadisticas.Panel19Resize(Sender: TObject);
+procedure TfmEstadisticas.Panel5CanResize(Sender: TObject; var NewWidth,
+  NewHeight: Integer; var Resize: Boolean);
 begin
-  redim := True;
+    redim := True;
 end;
 
 procedure TfmEstadisticas.btnEleccionObsocialClick(Sender: TObject);
@@ -582,7 +586,7 @@ begin
     fmEleObraSociales.ShowModal;
     os.Caption := fmEleObraSociales.F.Cells[0, fmEleObraSociales.F.Row];
     Refresh;
-    if (infEstMedicoCabecera.Checked) then Begin
+    {if (infEstMedicoCabecera.Checked) then Begin
       if Length(Trim(fmEleObraSociales.F.Cells[0, fmEleObraSociales.F.Row])) > 0 then Begin
         if not Assigned(fmEleMedicosCabecera) then Application.CreateForm(TfmEleMedicosCabecera, fmEleMedicosCabecera);
         fmEleMedicosCabecera.codos := fmEleObraSociales.F.Cells[1, fmEleObraSociales.F.Row];
@@ -591,7 +595,7 @@ begin
         fadesde.SetFocus;
       end
       else utiles.msgError('No hay Obra Social Seleccionada ...!');
-    end else
+    end else}
       fadesde.SetFocus;
   end;
 
@@ -680,7 +684,7 @@ begin
     if (utiles.ctrlFecha(fadesde.Text, '')) and (utiles.ctrlFecha(fahasta.Text, '')) then auditoriacb.ListarEstadisticaMedicos(fmEleMedicos.lista, fadesde.Text, fahasta.Text, salida);
   end;
   if (infEstMedicoCabecera.Checked) and (obsocial.Buscar(fmEleMedicosCabecera.codos)) then Begin
-    if (utiles.ctrlFecha(fadesde.Text, '')) and (utiles.ctrlFecha(fahasta.Text, '')) then auditoriacb.ListarEstadisticaMedicosCabecera(fmEleMedicos.lista, fmEleMedicosCabecera.codos, fadesde.Text, fahasta.Text, salida);
+    if (utiles.ctrlFecha(fadesde.Text, '')) and (utiles.ctrlFecha(fahasta.Text, '')) then auditoriacb.ListarEstadisticaMedicosCabecera(fmEleMedicosCabecera.lista, fmEleMedicosCabecera.codos, fadesde.Text, fahasta.Text, salida);
   end;
   if (infEstDiagnostico.Checked) and (obsocial.Buscar(fmEleObraSociales.F.Cells[1, fmEleObraSociales.F.Row])) then Begin
     if (utiles.ctrlFecha(fadesde.Text, '')) and (utiles.ctrlFecha(fahasta.Text, '')) then auditoriacb.ListarEstadisticaDiagnostico(fmEleObraSociales.F.Cells[1, fmEleObraSociales.F.Row], fadesde.Text, fahasta.Text, salida);

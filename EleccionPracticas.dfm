@@ -1,10 +1,10 @@
 object fmElePracticas: TfmElePracticas
   Left = 192
   Top = 107
-  Width = 373
-  Height = 359
   BorderIcons = [biSystemMenu, biMaximize]
   Caption = 'Elecci'#243'n de Pr'#225'cticas'
+  ClientHeight = 320
+  ClientWidth = 357
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -20,8 +20,8 @@ object fmElePracticas: TfmElePracticas
   object Panel2: TPanel
     Left = 0
     Top = 0
-    Width = 365
-    Height = 332
+    Width = 357
+    Height = 320
     Align = alClient
     BevelInner = bvLowered
     BorderWidth = 4
@@ -30,8 +30,8 @@ object fmElePracticas: TfmElePracticas
     object ScrollBox: TScrollBox
       Left = 6
       Top = 6
-      Width = 353
-      Height = 320
+      Width = 345
+      Height = 308
       HorzScrollBar.Increment = 1
       HorzScrollBar.Margin = 1
       HorzScrollBar.Range = 10
@@ -50,7 +50,7 @@ object fmElePracticas: TfmElePracticas
       object Panel4: TPanel
         Left = 0
         Top = 0
-        Width = 353
+        Width = 345
         Height = 25
         Align = alTop
         BevelOuter = bvNone
@@ -160,7 +160,7 @@ object fmElePracticas: TfmElePracticas
           OnClick = ActualizarClick
         end
         object Panel5: TPanel
-          Left = 174
+          Left = 166
           Top = 0
           Width = 179
           Height = 25
@@ -188,7 +188,7 @@ object fmElePracticas: TfmElePracticas
       object Panel1: TPanel
         Left = 0
         Top = 25
-        Width = 353
+        Width = 345
         Height = 23
         Align = alTop
         BevelOuter = bvNone
@@ -211,6 +211,7 @@ object fmElePracticas: TfmElePracticas
           Width = 123
           Height = 17
           Caption = '&Radioinmunoensayo'
+          Enabled = False
           TabOrder = 1
           OnClick = todosprofClick
           OnKeyDown = todosprofKeyDown
@@ -219,8 +220,8 @@ object fmElePracticas: TfmElePracticas
       object Panel3: TPanel
         Left = 0
         Top = 48
-        Width = 353
-        Height = 272
+        Width = 345
+        Height = 260
         Align = alClient
         BevelInner = bvLowered
         TabOrder = 2
@@ -228,8 +229,8 @@ object fmElePracticas: TfmElePracticas
         object F: TStringGrid
           Left = 2
           Top = 2
-          Width = 349
-          Height = 268
+          Width = 341
+          Height = 256
           Align = alClient
           BorderStyle = bsNone
           ColCount = 3

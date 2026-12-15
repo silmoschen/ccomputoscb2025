@@ -1,6 +1,6 @@
 unit CFacturacionCCB;
 
-interface
+interface                                                                            
 
 uses CObrasSocialesCCB, CProfesionalCCB, CPacienteCCB, CNomeclaCCB, SysUtils, CListar,  
      DB, DBTables, CBDT, CUtiles, CIDBFM, CUsuario, Forms, Unit1, WinProcs, CUtilidadesArchivos,
@@ -309,6 +309,9 @@ type
   procedure  listarUBFacturadas(xperiodo: string; salida: char);
 
   function   verificarOrdenFacturada(xperiodo, xorden: String): Boolean;
+
+  function   getPracticasFacturadasProfesionalObsocialCodigo(xdesde, xhasta, xcodos, xcodigo: string): TIBQuery;
+
   procedure  IniciarCache;
 
  private
@@ -12487,6 +12490,15 @@ begin
   rsqlIB.Close; rsqlIB.free;
   //if (r) then utiles.msgError('si') else  utiles.msgError('no');
   result := r;}
+end;
+
+function TTFacturacionCCB.getPracticasFacturadasProfesionalObsocialCodigo(xdesde, xhasta, xcodos, xcodigo: string): TIBQuery;
+begin
+//utiles.msgError('SELECT periodo, idprof, codanalisis, COUNT(codanalisis) AS cantidad FROM detfact WHERE fecha between ' + '''' + xdesde + '''' +
+  //           ' and ' + '''' + xhasta + '''' + ' AND codos = ' + xcodos + '''' + ' AND codanalisis = ' + '''' + xcodigo + '''' + ' GROUP BY  periodo, idprof, codanalisis');
+  result :=  ffirebird.getTransacSQL('SELECT periodo, idprof, codanalisis, COUNT(codanalisis) AS cantidad FROM detfact WHERE fecha between ' + '''' + xdesde + '''' +
+             ' and ' + '''' + xhasta + '''' + ' AND codos = ' + '''' + xcodos + '''' + ' AND codanalisis = ' + '''' + xcodigo + '''' + ' GROUP BY  periodo, idprof, codanalisis');
+
 end;
 
 procedure TTFacturacionCCB.IniciarCache;

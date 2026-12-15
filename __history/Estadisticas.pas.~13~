@@ -57,7 +57,6 @@ type
     CheckBox1: TCheckBox;
     Label13: TLabel;
     perAjuste: TMaskEdit;
-    btnExportar: TLMDButton;
     PopupMenu: TPopupMenu;
     ExportaraExcel20001: TMenuItem;
     ExportarcomoArchivodeTexto1: TMenuItem;
@@ -91,7 +90,6 @@ type
     Panel9: TPanel;
     btnEleccionObsocial: TButton;
     btnEleMedicos: TButton;
-    LMDButton1: TLMDButton;
     PopupMenu1: TPopupMenu;
     MenuItem1: TMenuItem;
     MenuItem2: TMenuItem;
@@ -123,6 +121,9 @@ type
     btnEleccionPracticas: TBitBtn;
     RadioButton8: TRadioButton;
     CheckBox2: TCheckBox;
+    btnExportar: TBitBtn;
+    BitBtn1: TBitBtn;
+    infip3: TRadioButton;
     procedure dispSalidaClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
@@ -147,7 +148,6 @@ type
     procedure ExportarcomoArchivodeTexto1Click(Sender: TObject);
     procedure ExportaraExcel20001Click(Sender: TObject);
     procedure TabSheet3Hide(Sender: TObject);
-    procedure Panel19Resize(Sender: TObject);
     procedure btnEleccionObsocialClick(Sender: TObject);
     procedure InfDetAutorizadasKeyDown(Sender: TObject; var Key: Word;
       Shift: TShiftState);
@@ -179,6 +179,8 @@ type
     procedure infip2KeyDown(Sender: TObject; var Key: Word;
       Shift: TShiftState);
     procedure btnEleccionPracticasClick(Sender: TObject);
+    procedure Panel5CanResize(Sender: TObject; var NewWidth, NewHeight: Integer;
+      var Resize: Boolean);
   private
     { Private declarations }
     salida: Char;
@@ -198,7 +200,7 @@ implementation
 uses CEstadisticasFacturacionCCB, CFacturacionCCB, Disposit, CBDT, CUtiles, CObrasSocialesCCB,
      NominaObrasSociales, CConfigForms, EleccionObrasSociales, CAuditoriaCCB, CPadronOSCCB,
      EleccionMedicos, EleccionMedicosCabecera, CProfesionalCCB, EleccionProfesionales,
-     NominaAfiliado, CNomeclaCCB, EleccionPracticas;
+     NominaAfiliado, CNomeclaCCB, EleccionPracticas, CNbu;
 
 {$R *.dfm}
 
@@ -284,6 +286,8 @@ begin
   end;
 
   estadisticaCCB.Entidad := Entidad.Text;
+  facturacion.interbase := 'S';
+
   l := False;
   p := periodo.Text;
   if emitir.Caption = '&Exportar Datos' then Begin
@@ -562,9 +566,10 @@ begin
   closeFile(archivo);
 end;
 
-procedure TfmEstadisticas.Panel19Resize(Sender: TObject);
+procedure TfmEstadisticas.Panel5CanResize(Sender: TObject; var NewWidth,
+  NewHeight: Integer; var Resize: Boolean);
 begin
-  redim := True;
+    redim := True;
 end;
 
 procedure TfmEstadisticas.btnEleccionObsocialClick(Sender: TObject);
@@ -582,7 +587,7 @@ begin
     fmEleObraSociales.ShowModal;
     os.Caption := fmEleObraSociales.F.Cells[0, fmEleObraSociales.F.Row];
     Refresh;
-    if (infEstMedicoCabecera.Checked) then Begin
+    {if (infEstMedicoCabecera.Checked) then Begin
       if Length(Trim(fmEleObraSociales.F.Cells[0, fmEleObraSociales.F.Row])) > 0 then Begin
         if not Assigned(fmEleMedicosCabecera) then Application.CreateForm(TfmEleMedicosCabecera, fmEleMedicosCabecera);
         fmEleMedicosCabecera.codos := fmEleObraSociales.F.Cells[1, fmEleObraSociales.F.Row];
@@ -591,7 +596,7 @@ begin
         fadesde.SetFocus;
       end
       else utiles.msgError('No hay Obra Social Seleccionada ...!');
-    end else
+    end else}
       fadesde.SetFocus;
   end;
 
@@ -780,6 +785,8 @@ begin
 end;
 
 procedure TfmEstadisticas.GenerarIPClick(Sender: TObject);
+var
+  d, h: string;
 begin
   if infip1.Checked then Begin
     if utiles.PeriodoIntervaloMeses(perdesde.Text, perhasta.Text) > '12' then utiles.msgError('El Intérvalo No puede superar los 12 meses ...!') else Begin
@@ -798,6 +805,25 @@ begin
       StatusBar1.Panels[0].Text := 'Generando Informe ...!'; StatusBar1.Refresh;
       estadisticaCCB.Entidad := Entidad.Text;
       estadisticaCCB.InfRecuentoPorPractica(perdesde.Text, lista, salida);
+      StatusBar1.Panels[0].Text := ''; StatusBar1.Refresh;
+    end;
+  end;
+  //SalirIP.SetFocus;
+
+  if infip3.Checked then Begin
+    if utiles.PeriodoIntervaloMeses(perdesde.Text, perhasta.Text) > '12' then begin
+      utiles.msgError('El Intérvalo No puede superar los 12 meses ...!');
+      exit;
+    end;
+
+    if lista.Count = 0 then utiles.msgError('No hay Determinaciones Seleccionadas ...!') else Begin
+      StatusBar1.Panels[0].Text := 'Generando Informe ...!'; StatusBar1.Refresh;
+
+      d := copy(perdesde.Text, 4, 4) + copy(perdesde.Text, 1, 2) + '01';
+      h := copy(perhasta.Text, 4, 4) + copy(perhasta.Text, 1, 2) + '31';
+
+      estadisticaCCB.Entidad := Entidad.Text;
+      estadisticaCCB.InfRecuentoPorPracticaPeriodoProfCodigo(d, h, codosip.Caption, lista[0], salida);
       StatusBar1.Panels[0].Text := ''; StatusBar1.Refresh;
     end;
   end;
@@ -834,6 +860,18 @@ procedure TfmEstadisticas.btnEleccionPracticasClick(Sender: TObject);
 begin
   if lista = Nil then lista := TStringList.Create;
   lista.Clear;
+  nbu.conectar;
+  Application.CreateForm(TfmElePracticas, fmElePracticas);
+  fmElePracticas.intro := True;
+  fmElePracticas.CargarDatos;
+  fmElePracticas.ShowModal;
+  ActiveControl    := dispositivoSalidaIP;
+  lista := fmElePracticas.lista;
+  fmElePracticas.Release; fmElePracticas := nil;
+  nbu.desconectar;
+  {
+  if lista = Nil then lista := TStringList.Create;
+  lista.Clear;
   nomeclatura.conectar;
   Application.CreateForm(TfmElePracticas, fmElePracticas);
   fmElePracticas.intro := True;
@@ -843,6 +881,7 @@ begin
   lista := fmElePracticas.lista;
   fmElePracticas.Release; fmElePracticas := nil;
   nomeclatura.desconectar;
+  }
 end;
 
 end.

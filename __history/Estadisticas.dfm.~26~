@@ -49,7 +49,6 @@ object fmEstadisticas: TfmEstadisticas
         BorderWidth = 4
         Caption = 'Panel2'
         TabOrder = 0
-        OnResize = Panel19Resize
         object ScrollBox3: TScrollBox
           Left = 6
           Top = 6
@@ -243,7 +242,7 @@ object fmEstadisticas: TfmEstadisticas
               Width = 119
               Height = 25
               Caption = '&Exportar Datos'
-              PopupMenu = PopupMenu1
+              PopupMenu = PopupMenu
               TabOrder = 5
             end
           end
@@ -337,7 +336,7 @@ object fmEstadisticas: TfmEstadisticas
         BorderWidth = 4
         Caption = 'Panel2'
         TabOrder = 0
-        OnResize = Panel19Resize
+        OnCanResize = Panel5CanResize
         object ScrollBox4: TScrollBox
           Left = 6
           Top = 6

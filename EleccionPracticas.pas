@@ -66,7 +66,7 @@ var
 
 implementation
 
-uses CNomeclaCCB, CUtiles, CUtilidadesStringGrid, CConfigForms;
+uses CNomeclaCCB, CUtiles, CUtilidadesStringGrid, CConfigForms, CNbu;
 
 {$R *.DFM}
 
@@ -93,10 +93,10 @@ procedure TfmElePracticas.CargarDatos;
 var
   r: TQuery; i: integer;
 begin
-  F.cells[0, 0] := 'Profesional'; F.cells[1, 0] := 'Cód.'; F.cells[2, 0] := 'S';
+  F.cells[0, 0] := 'Practica'; F.cells[1, 0] := 'Cód.'; F.cells[2, 0] := 'S';
 
   grid.IniciarGrilla(F);
-
+  {
   if todosprof.Checked then r := nomeclatura.setNomeclaturaAlf else r := nomeclatura.setNomeclaturaRIE;
   r.Open; i := 0; r.First;
   while not r.EOF do Begin
@@ -106,6 +106,18 @@ begin
     r.Next;
   end;
   r.Close; r.Free;
+  }
+
+  r := nbu.setDeterminaciones;
+  r.Open; i := 0; r.First;
+  while not r.EOF do Begin
+    Inc(i);
+    F.cells[0, i] := r.FieldByName('descrip').AsString;
+    F.cells[1, i] := r.FieldByName('codigo').AsString;
+    r.Next;
+  end;
+  r.Close; r.Free;
+
   nroItems := i;
   F.Refresh;
   Label3.Caption := '1';
